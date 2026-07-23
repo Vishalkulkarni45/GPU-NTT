@@ -26,17 +26,17 @@ The codebase keeps one path:
 The order-2N psi table uses `psi`, a root with multiplicative order `2N`, because `psi^N = -1`
 is the root condition for `X^N + 1`. The order-`N` root would be
 `omega = psi^2`; that is not the table stored here. The GPU table stores
-`order-2N psi^bit_reverse_low_bits(i)` so each CT-stage slice can read its multiplier
+`order-2N psi^bit_reverse(i)` so each CT-stage slice can read its multiplier
 directly.
 
 ## Layout
 
 ```text
-include/merge_ntt/  Public headers
-src/                Library implementation
-tests/              GPU forward NTT correctness test
-benchmarks/         CUDA-event forward NTT benchmark
-CMakeLists.txt      Single build script
+include/merge_ntt.cuh  Public header (field, tables, NTT entry point)
+src/ntt.cu             Library implementation
+tests/                 GPU forward NTT correctness test
+benchmarks/            CUDA-event forward NTT benchmark
+CMakeLists.txt         Single build script
 ```
 
 ## Quick Test
