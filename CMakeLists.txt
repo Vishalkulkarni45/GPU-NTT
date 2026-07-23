@@ -24,10 +24,7 @@ if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES OR CMAKE_CUDA_ARCHITECTURES STREQUAL "")
     set(CMAKE_CUDA_ARCHITECTURES 75 CACHE STRING "CUDA GPU architectures" FORCE)
 endif()
 
-add_library(merge_ntt STATIC
-    src/ntt_parameters.cu
-    src/ntt_forward.cu
-)
+add_library(merge_ntt STATIC src/ntt.cu)
 
 target_link_libraries(merge_ntt PUBLIC CUDA::cudart)
 target_include_directories(merge_ntt
